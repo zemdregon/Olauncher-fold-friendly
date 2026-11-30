@@ -68,6 +68,18 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/set_as_default_launcher" />
 
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/hideDefaultLauncherPrompt"
+                    style="@style/TextSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:minHeight="48dp"
+                    android:saveEnabled="false"
+                    android:text="@string/hide_default_launcher_prompt"
+                    app:switchPadding="12dp" />
+
                 <TextView
                     android:id="@+id/aboutOlauncher"
                     style="@style/TextSmall"

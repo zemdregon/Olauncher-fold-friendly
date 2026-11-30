@@ -173,6 +173,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.olauncherHiddenApps.setOnClickListener(this)
         binding.appInfo.setOnClickListener(this)
         binding.setLauncher.setOnClickListener(this)
+        binding.hideDefaultLauncherPrompt.isChecked = prefs.hideSetDefaultLauncher
+        binding.hideDefaultLauncherPrompt.setOnCheckedChangeListener { _, checked ->
+            prefs.hideSetDefaultLauncher = checked
+        }
         binding.aboutOlauncher.setOnClickListener(this)
         binding.moreFeatures.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
