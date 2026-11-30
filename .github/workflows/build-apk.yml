@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [hide-default-launcher-prompt]
+    tags: ['v*-fold.*']
   workflow_dispatch:
 
 permissions:
@@ -22,9 +23,29 @@ jobs:
         with:
           packages: platforms;android-36 build-tools;35.0.0
       - name: Build debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest
       - uses: actions/upload-artifact@v4
         with:
           name: Olauncher-fold-friendly
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: apk
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Olauncher-fold-friendly
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-debug.apk Olauncher-fold-friendly.apk
+          gh release create "$GITHUB_REF_NAME" Olauncher-fold-friendly.apk \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Olauncher Fold Friendly $GITHUB_REF_NAME" \
+            --notes "Enable **Hide default launcher prompt on home screen** in Olauncher Settings. This debug-signed APK installs alongside standard Olauncher. Select this build in FoldHome for the desired fold state."
