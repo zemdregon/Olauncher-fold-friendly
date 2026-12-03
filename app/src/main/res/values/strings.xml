@@ -76,6 +76,13 @@
     <string name="status_bar">Status bar on top</string>
     <string name="rename">Rename</string>
     <string name="show_date_time">Show date time</string>
+    <string name="second_clock_title">Second clock</string>
+    <string name="second_clock_setting">Second clock: %1$s</string>
+    <string name="second_clock_search">Search cities</string>
+    <string name="second_clock_no_cities">No matching cities</string>
+    <string name="second_clock_turn_off">Turn off</string>
+    <string name="second_clock_city_region">%1$s (%2$s)</string>
+    <string name="second_clock_format">%1$s · %2$s</string>
     <string name="appearance">Appearance</string>
     <string name="gestures">Gestures</string>
     <string name="theme_mode">Theme mode</string>

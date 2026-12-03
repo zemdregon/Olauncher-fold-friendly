@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -42,6 +43,7 @@ import app.olauncher.helper.openCameraApp
 import app.olauncher.helper.openDialerApp
 import app.olauncher.helper.setPlainWallpaperByTheme
 import app.olauncher.helper.showToast
+import app.olauncher.helper.timeZoneCity
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
 import java.text.SimpleDateFormat
@@ -271,6 +273,20 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun populateDateTime() {
         binding.dateTimeLayout.isVisible = prefs.dateTimeVisibility != Constants.DateTime.OFF
         binding.clock.isVisible = Constants.DateTime.isTimeVisible(prefs.dateTimeVisibility)
+
+        val secondTimeZone = prefs.secondClockTimeZone
+        binding.secondClock.isVisible = binding.clock.isVisible && secondTimeZone != null
+        if (binding.secondClock.isVisible && secondTimeZone != null) {
+            val city = "'" + timeZoneCity(secondTimeZone).replace("'", "''") + "'"
+            val locale = Locale.getDefault()
+            binding.secondClock.timeZone = secondTimeZone
+            binding.secondClock.format12Hour = getString(
+                R.string.second_clock_format, city, DateFormat.getBestDateTimePattern(locale, "hma")
+            )
+            binding.secondClock.format24Hour = getString(
+                R.string.second_clock_format, city, DateFormat.getBestDateTimePattern(locale, "Hm")
+            )
+        }
         binding.date.isVisible = Constants.DateTime.isDateVisible(prefs.dateTimeVisibility)
 
 //        var dateText = SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(Date())

@@ -166,6 +166,20 @@
                         android:text="@string/on" />
                 </FrameLayout>
 
+                <TextView
+                    android:id="@+id/secondClockSetting"
+                    style="@style/TextSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:textColor="?attr/primaryColor"
+                    tools:text="Second clock: London" />
+
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

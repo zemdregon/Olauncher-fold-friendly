@@ -46,6 +46,7 @@ import app.olauncher.helper.OlDialog
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
 import app.olauncher.helper.showToast
+import app.olauncher.helper.timeZoneCity
 import app.olauncher.listener.DeviceAdmin
 
 class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
@@ -91,6 +92,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlignment()
         populateStatusBar()
         populateDateTime()
+        populateSecondClock()
         populateSwipeApps()
         populateActionHints()
         initClickListeners()
@@ -190,6 +192,13 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alignment.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
+        binding.secondClockSetting.setOnClickListener {
+            showDialog(createSecondClockDialog(requireContext(), prefs.secondClockTimeZone) { timeZone ->
+                prefs.secondClockTimeZone = timeZone
+                populateSecondClock()
+                viewModel.toggleDateTime()
+            })
+        }
         binding.swipeLeftApp.setOnClickListener(this)
         binding.swipeRightApp.setOnClickListener(this)
         binding.appThemeText.setOnClickListener(this)
@@ -373,6 +382,11 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 else -> R.string.off
             }
         )
+    }
+
+    private fun populateSecondClock() {
+        val city = prefs.secondClockTimeZone?.let(::timeZoneCity) ?: getString(R.string.off)
+        binding.secondClockSetting.text = getString(R.string.second_clock_setting, city)
     }
 
     private fun showHiddenApps() {
